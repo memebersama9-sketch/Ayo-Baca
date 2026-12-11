@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jejak Bacaan Kita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F9F6;
+      --surface: #ffffff;
+      --surface-soft: #e6f2ec;
+      --primary: #459A85;
+      --primary-hover: #367d6b;
+      --accent: #d97742;
+      --danger: #b83b3b;
+      --danger-soft: #fdecec;
+      --text: #152E25;
+      --muted: #527366;
+      --border: #D9EAE1;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(21, 46, 37, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 56px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      animation: fadeDown 0.45s ease;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--text);
+    }
+
+    .header p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .admin-banner {
+      background: var(--text);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      gap: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tabs.admin-mode {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(21, 46, 37, 0.06);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(69, 154, 133, 0.16);
+    }
+
+    .book-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 13px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-small {
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .btn-delete {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .add-row input.grow {
+      flex: 1 1 160px;
+    }
+
+    .add-row input.small-num {
+      width: 96px;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .manage-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .manage-item-info {
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .manage-item-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .manage-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .history-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .btn-refresh {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(21, 46, 37, 0.04);
+      margin-bottom: 12px;
+      animation: slideUp 0.32s ease backwards;
+    }
+
+    .book-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .book-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .reader-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: #fdf0e8;
+      color: var(--accent);
+    }
+
+    .status-pill.done {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .book-card-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--text);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(21, 46, 37, 0.25);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="header">
+    <span class="badge-top">READING TRACKER</span>
+    <h1>Jejak Bacaan Kita</h1>
+    <p>Catat halaman terakhirmu dalam hitungan detik</p>
+  </header>
+
+  <div id="qrGate" class="card" style="display: none; text-align: center; padding: 32px 22px;">
+    <h2 style="font-size: 18px; margin-bottom: 8px;">Scan QR Code Dulu Ya</h2>
+    <p style="font-size: 14px; color: var(--muted); line-height: 1.5;">
+      Halaman ini hanya bisa dibuka melalui scan QR code yang sudah dibagikan.
+    </p>
+  </div>
+
+  <div id="mainApp" style="display: none;">
+    <div id="adminBanner" class="admin-banner" style="display: none;">
+      <span>Mode Admin Aktif</span>
+      <span style="font-size:11px; opacity:0.8;">Kelola Murid & Buku</span>
+    </div>
+
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-btn active" id="tabInput" onclick="switchView('input')">Catat Bacaan</button>
+      <button class="nav-btn" id="tabHistory" onclick="switchView('history')">Riwayat</button>
+      <button class="nav-btn" id="tabManage" style="display: none;" onclick="switchView('manage')">Kelola Daftar</button>
+    </nav>
+
+    <section id="viewInput" class="view active">
+      <div class="card">
+        <form id="readingForm">
+          <div class="form-group">
+            <label for="readerSelect">Siapa namamu?</label>
+            <select id="readerSelect" required>
+              <option value="" disabled selected>Pilih namamu...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bookSelect">Buku yang sedang dibaca</label>
+            <select id="bookSelect" required>
+              <option value="" disabled selected>Pilih judul buku...</option>
+            </select>
+            <div class="book-meta">
+              <span id="bookTotalInfo">Total halaman: -</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pageInput">Sampai halaman berapa?</label>
+            <input type="number" id="pageInput" min="1" placeholder="Contoh: 42" required />
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">
+            Simpan Progres
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section id="viewHistory" class="view">
+      <div class="history-header">
+        <h2 id="historyTitle">Riwayat Pribadi</h2>
+        <button class="btn-refresh" onclick="loadHistory()">Muat Ulang</button>
+      </div>
+
+      <div id="adminFilterBox" class="form-group" style="display: none;">
+        <select id="adminReaderFilter" onchange="renderHistoryCards()">
+          <option value="ALL">Semua Murid</option>
+        </select>
+      </div>
+
+      <div id="historyContainer">
+        <div class="empty-state">Pilih namamu terlebih dahulu untuk melihat riwayat.</div>
+      </div>
+    </section>
+
+    <section id="viewManage" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>Daftar Murid</span>
+          <span id="readerCountBadge" class="book-meta">0 orang</span>
+        </div>
+
+        <div class="add-row">
+          <input type="text" id="newReaderInput" class="grow" placeholder="Nama murid baru..." />
+          <button type="button" class="btn-secondary" onclick="addReader()">+ Tambah</button>
+        </div>
+
+        <div id="manageReadersList" class="item-list"></div>
+
+        <button type="button" class="btn-primary" id="saveReadersBtn" onclick="saveReadersToSheet()">
+          Simpan Daftar Murid ke Sheet
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Daftar Buku</span>
+          <span id="bookCountBadge" class="book-meta">0 buku</span>
+        </div>
+
+        <div class="add-row">
+          <input type="text" id="newBookTitleInput" class="grow" placeholder="Judul buku baru..." />
+          <input type="number" id="newBookPagesInput" class="small-num" min="1" placeholder="Hal." />
+          <button type="button" class="btn-secondary" onclick="addBook()">+ Tambah</button>
+        </div>
+
+        <div id="manageBooksList" class="item-list"></div>
+
+        <button type="button" class="btn-primary" id="saveBooksBtn" onclick="saveBooksToSheet()">
+          Simpan Daftar Buku ke Sheet
+        </button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="toast" class="toast">Tersimpan!</div>
+
+<script>
+  const CONFIG = {
+    SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxko3vJe8RkZd8ZMyAk9sQJXrRGD3MurB5xHC_mROCVj5F0slQ7pZQjcn9H5VfNAesH/exec',
+    ADMIN_KEY: 'RAHASIA123',
+    QR_KEY: 'BACA2026',
+
+    FALLBACK_READERS: [],
+    FALLBACK_BOOKS: []
+  };
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const adminParam = urlParams.get('admin');
+  const qrParam = urlParams.get('qr');
+
+  const isAdmin = Boolean(adminParam && adminParam === CONFIG.ADMIN_KEY);
+  const isValidQr = Boolean(qrParam && qrParam === CONFIG.QR_KEY);
+
+  let readers = [...CONFIG.FALLBACK_READERS];
+  let books = [...CONFIG.FALLBACK_BOOKS];
+  let cachedHistory = [];
+
+  const readerSelect = document.getElementById('readerSelect');
+  const bookSelect = document.getElementById('bookSelect');
+  const pageInput = document.getElementById('pageInput');
+  const bookTotalInfo = document.getElementById('bookTotalInfo');
+  const submitBtn = document.getElementById('submitBtn');
+  const historyContainer = document.getElementById('historyContainer');
+
+  async function initApp() {
+    if (!isValidQr && !isAdmin) {
+      document.getElementById('qrGate').style.display = 'block';
+      return;
+    }
+
+    document.getElementById('mainApp').style.display = 'block';
+
+    if (isAdmin) {
+      document.getElementById('adminBanner').style.display = 'flex';
+      document.getElementById('adminFilterBox').style.display = 'block';
+      document.getElementById('tabManage').style.display = 'block';
+      document.getElementById('navTabs').classList.add('admin-mode');
+      document.getElementById('historyTitle').textContent = 'Semua Riwayat Bacaan';
+    }
+
+    renderDropdowns();
+    if (isAdmin) renderManageLists();
+
+    await loadMetaLists();
+
+    if (isAdmin) {
+      switchView('history');
+    }
+  }
+
+  async function loadMetaLists() {
+    try {
+      const res = await fetch(`${CONFIG.SCRIPT_URL}?action=meta`);
+      const json = await res.json();
+      if (json.status === 'success') {
+        if (Array.isArray(json.readers)) readers = json.readers;
+        if (Array.isArray(json.books)) books = json.books;
+        renderDropdowns();
+        if (isAdmin) renderManageLists();
+      }
+    } catch (err) {
+      // Gunakan daftar fallback bila gagal ambil meta
+    }
+  }
+
+  function renderDropdowns() {
+    const prevReader = readerSelect.value || localStorage.getItem('saved_reader_name') || '';
+    const prevBook = bookSelect.value || '';
+    const prevFilter = document.getElementById('adminReaderFilter').value || 'ALL';
+
+    readerSelect.innerHTML = '<option value="" disabled selected>Pilih namamu...</option>';
+    const adminFilter = document.getElementById('adminReaderFilter');
+    adminFilter.innerHTML = '<option value="ALL">Semua Murid</option>';
+
+    readers.forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      readerSelect.appendChild(opt);
+
+      const fOpt = document.createElement('option');
+      fOpt.value = name;
+      fOpt.textContent = name;
+      adminFilter.appendChild(fOpt);
+    });
+
+    if (prevReader && readers.includes(prevReader)) {
+      readerSelect.value = prevReader;
+    }
+    if (prevFilter && (prevFilter === 'ALL' || readers.includes(prevFilter))) {
+      adminFilter.value = prevFilter;
+    }
+
+    bookSelect.innerHTML = '<option value="" disabled selected>Pilih judul buku...</option>';
+    books.forEach(book => {
+      const opt = document.createElement('option');
+      opt.value = book.title;
+      opt.textContent = book.title;
+      bookSelect.appendChild(opt);
+    });
+
+    if (prevBook && books.some(b => b.title === prevBook)) {
+      bookSelect.value = prevBook;
+    }
+    updateBookInfo();
+  }
+
+  function updateBookInfo() {
+    const selectedBook = books.find(b => b.title === bookSelect.value);
+    if (selectedBook) {
+      bookTotalInfo.textContent = `Total halaman: ${selectedBook.totalPages} hlm`;
+      pageInput.max = selectedBook.totalPages;
+    } else {
+      bookTotalInfo.textContent = 'Total halaman: -';
+      pageInput.removeAttribute('max');
+    }
+  }
+
+  bookSelect.addEventListener('change', updateBookInfo);
+
+  readerSelect.addEventListener('change', () => {
+    localStorage.setItem('saved_reader_name', readerSelect.value);
+  });
+
+  function switchView(viewName) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+    if (viewName === 'input') {
+      document.getElementById('viewInput').classList.add('active');
+      document.getElementById('tabInput').classList.add('active');
+    } else if (viewName === 'history') {
+      document.getElementById('viewHistory').classList.add('active');
+      document.getElementById('tabHistory').classList.add('active');
+      loadHistory();
+    } else if (viewName === 'manage' && isAdmin) {
+      document.getElementById('viewManage').classList.add('active');
+      document.getElementById('tabManage').classList.add('active');
+      renderManageLists();
+    }
+  }
+
+  function renderManageLists() {
+    document.getElementById('readerCountBadge').textContent = `${readers.length} orang`;
+    document.getElementById('bookCountBadge').textContent = `${books.length} buku`;
+
+    const readersEl = document.getElementById('manageReadersList');
+    readersEl.innerHTML = readers.length ? '' : '<div class="book-meta">Belum ada nama murid.</div>';
+
+    readers.forEach((name, idx) => {
+      const row = document.createElement('div');
+      row.className = 'manage-item';
+      row.innerHTML = `
+        <div class="manage-item-info"><b>${name}</b></div>
+        <div class="manage-actions">
+          <button type="button" class="btn-small btn-edit" onclick="editReader(${idx})">Edit</button>
+          <button type="button" class="btn-small btn-delete" onclick="deleteReader(${idx})">Hapus</button>
+        </div>
+      `;
+      readersEl.appendChild(row);
+    });
+
+    const booksEl = document.getElementById('manageBooksList');
+    booksEl.innerHTML = books.length ? '' : '<div class="book-meta">Belum ada judul buku.</div>';
+
+    books.forEach((book, idx) => {
+      const row = document.createElement('div');
+      row.className = 'manage-item';
+      row.innerHTML = `
+        <div class="manage-item-info">
+          <div><b>${book.title}</b></div>
+          <div class="manage-item-sub">Total: ${book.totalPages} halaman</div>
+        </div>
+        <div class="manage-actions">
+          <button type="button" class="btn-small btn-edit" onclick="editBook(${idx})">Edit</button>
+          <button type="button" class="btn-small btn-delete" onclick="deleteBook(${idx})">Hapus</button>
+        </div>
+      `;
+      booksEl.appendChild(row);
+    });
+  }
+
+  function addReader() {
+    const input = document.getElementById('newReaderInput');
+    const name = input.value.trim();
+    if (!name) return showToast('Masukkan nama murid dulu.');
+    if (readers.some(r => r.toLowerCase() === name.toLowerCase())) {
+      return showToast('Nama murid sudah ada.');
+    }
+    readers.push(name);
+    input.value = '';
+    renderDropdowns();
+    renderManageLists();
+    showToast('Ditambahkan (klik Simpan ke Sheet)');
+  }
+
+  function editReader(idx) {
+    const updated = prompt('Edit nama murid:', readers[idx]);
+    if (updated === null) return;
+    const trimmed = updated.trim();
+    if (!trimmed) return showToast('Nama tidak boleh kosong.');
+    readers[idx] = trimmed;
+    renderDropdowns();
+    renderManageLists();
+    showToast('Nama diubah (klik Simpan ke Sheet)');
+  }
+
+  function deleteReader(idx) {
+    if (!confirm(`Hapus murid "${readers[idx]}" dari daftar?`)) return;
+    readers.splice(idx, 1);
+    renderDropdowns();
+    renderManageLists();
+    showToast('Dihapus (klik Simpan ke Sheet)');
+  }
+
+  async function saveReadersToSheet() {
+    const btn = document.getElementById('saveReadersBtn');
+    btn.disabled = true;
+    btn.textContent = 'Menyimpan murid...';
+    try {
+      await fetch(CONFIG.SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'manage_readers',
+          adminKey: CONFIG.ADMIN_KEY,
+          readers
+        })
+      });
+      showToast('Daftar murid tersimpan ke Sheet!');
+    } catch (err) {
+      showToast('Gagal menyimpan daftar murid.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Simpan Daftar Murid ke Sheet';
+    }
+  }
+
+  function addBook() {
+    const titleEl = document.getElementById('newBookTitleInput');
+    const pagesEl = document.getElementById('newBookPagesInput');
+    const title = titleEl.value.trim();
+    const totalPages = Number(pagesEl.value);
+
+    if (!title) return showToast('Masukkan judul buku dulu.');
+    if (!totalPages || totalPages < 1) return showToast('Masukkan total halaman.');
+    if (books.some(b => b.title.toLowerCase() === title.toLowerCase())) {
+      return showToast('Judul buku sudah ada.');
+    }
+
+    books.push({ title, totalPages });
+    titleEl.value = '';
+    pagesEl.value = '';
+    renderDropdowns();
+    renderManageLists();
+    showToast('Buku ditambahkan (klik Simpan ke Sheet)');
+  }
+
+  function editBook(idx) {
+    const current = books[idx];
+    const newTitle = prompt('Edit judul buku:', current.title);
+    if (newTitle === null) return;
+    const trimmedTitle = newTitle.trim();
+    if (!trimmedTitle) return showToast('Judul tidak boleh kosong.');
+
+    const newPagesRaw = prompt('Edit total halaman:', current.totalPages);
+    if (newPagesRaw === null) return;
+    const parsedPages = Number(newPagesRaw);
+    if (!parsedPages || parsedPages < 1) return showToast('Total halaman harus angka > 0.');
+
+    books[idx] = { title: trimmedTitle, totalPages: parsedPages };
+    renderDropdowns();
+    renderManageLists();
+    showToast('Buku diubah (klik Simpan ke Sheet)');
+  }
+
+  function deleteBook(idx) {
+    if (!confirm(`Hapus buku "${books[idx].title}" dari daftar?`)) return;
+    books.splice(idx, 1);
+    renderDropdowns();
+    renderManageLists();
+    showToast('Buku dihapus (klik Simpan ke Sheet)');
+  }
+
+  async function saveBooksToSheet() {
+    const btn = document.getElementById('saveBooksBtn');
+    btn.disabled = true;
+    btn.textContent = 'Menyimpan buku...';
+    try {
+      await fetch(CONFIG.SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'manage_books',
+          adminKey: CONFIG.ADMIN_KEY,
+          books
+        })
+      });
+      showToast('Daftar buku tersimpan ke Sheet!');
+    } catch (err) {
+      showToast('Gagal menyimpan daftar buku.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Simpan Daftar Buku ke Sheet';
+    }
+  }
+
+  document.getElementById('readingForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nama = readerSelect.value;
+    const judul = bookSelect.value;
+    const halaman = Number(pageInput.value);
+    const bookObj = books.find(b => b.title === judul);
+    const totalHalaman = bookObj ? bookObj.totalPages : 0;
+
+    if (!nama || !judul || !halaman) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Menyimpan...';
+
+    try {
+      await fetch(CONFIG.SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'log_reading', nama, judul, halaman, totalHalaman })
+      });
+
+      localStorage.setItem('saved_reader_name', nama);
+      showToast('Progres bacaan tersimpan!');
+      pageInput.value = '';
+
+      setTimeout(() => {
+        switchView('history');
+      }, 650);
+    } catch (err) {
+      showToast('Gagal menyimpan, cek koneksi internet.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Simpan Progres';
+    }
+  });
+
+  async function loadHistory() {
+    const selectedReader = readerSelect.value;
+
+    if (!isAdmin && !selectedReader) {
+      historyContainer.innerHTML = `<div class="empty-state">Pilih namamu di tab <b>Catat Bacaan</b> terlebih dahulu untuk melihat riwayat pribadimu.</div>`;
+      return;
+    }
+
+    if (!isAdmin) {
+      document.getElementById('historyTitle').textContent = `Riwayat ${selectedReader}`;
+    }
+
+    historyContainer.innerHTML = `<div class="empty-state">Memuat riwayat bacaan...</div>`;
+
+    try {
+      const query = isAdmin
+        ? `?admin=${encodeURIComponent(CONFIG.ADMIN_KEY)}`
+        : `?nama=${encodeURIComponent(selectedReader)}`;
+
+      const res = await fetch(CONFIG.SCRIPT_URL + query);
+      const json = await res.json();
+
+      if (json.status === 'success') {
+        cachedHistory = json.data || [];
+        renderHistoryCards();
+      } else {
+        historyContainer.innerHTML = `<div class="empty-state">Gagal memuat data dari server.</div>`;
+      }
+    } catch (err) {
+      historyContainer.innerHTML = `<div class="empty-state">Terjadi kesalahan koneksi saat memuat riwayat.</div>`;
+    }
+  }
+
+  function renderHistoryCards() {
+    let list = [...cachedHistory];
+
+    if (isAdmin) {
+      const filterVal = document.getElementById('adminReaderFilter').value;
+      if (filterVal !== 'ALL') {
+        list = list.filter(item => item.nama === filterVal);
+      }
+    }
+
+    if (list.length === 0) {
+      historyContainer.innerHTML = `<div class="empty-state">Belum ada riwayat bacaan tercatat.</div>`;
+      return;
+    }
+
+    list.reverse();
+    historyContainer.innerHTML = '';
+
+    list.forEach((item, index) => {
+      const total = Number(item.totalHalaman) || 0;
+      const current = Number(item.halaman) || 0;
+      const percent = total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
+      const isDone = total > 0 && current >= total;
+
+      const card = document.createElement('div');
+      card.className = 'book-card';
+      card.style.animationDelay = `${index * 0.05}s`;
+
+      card.innerHTML = `
+        ${isAdmin ? `<span class="reader-tag">${item.nama}</span>` : ''}
+        <div class="book-card-top">
+          <div class="book-title">${item.judul}</div>
+          <span class="status-pill ${isDone ? 'done' : ''}">
+            ${isDone ? 'Selesai' : (total > 0 ? `${percent}%` : `Hal. ${current}`)}
+          </span>
+        </div>
+        ${total > 0 ? `
+          <div class="progress-track">
+            <div class="progress-fill" data-width="${percent}%"></div>
+          </div>
+        ` : ''}
+        <div class="book-card-footer">
+          <span>Halaman <b>${current}</b>${total > 0 ? ` dari ${total}` : ''}</span>
+          <span>${item.timestamp || ''}</span>
+        </div>
+      `;
+
+      historyContainer.appendChild(card);
+    });
+
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.progress-fill').forEach(bar => {
+        bar.style.width = bar.getAttribute('data-width');
+      });
+    });
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  initApp();
+</script>
+
+</body>
+</html>
